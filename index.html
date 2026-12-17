@@ -1,249 +1,122 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>website</title>
-	   
-       <style>
-           .img-sliders img {
-        height: 30vw;
-        width: 80vw;
-    }
-        </style>
-<script src="app.js"></script>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://unpkg.com/ionicons@4.5.10-0/dist/css/ionicons.min.css" rel="stylesheet">
-	
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bazaarly online shopping demo</title>
+<meta name="claude:search" content="A demo online shopping marketplace. Browse and search products, filter and sort, save a wishlist, fill a cart and place a pretend order. Plum and coral design.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5f4;--card:#fff;--ink:#1f1a24;--mute:#6b6472;--line:#ddd8e0;--brand:#3b1f4a;--hot:#d93a30;--ok:#177a52;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#151118;--card:#211b26;--ink:#f1edf4;--mute:#aaa1b2;--line:#3a3142;--brand:#4d2a60;--ok:#52c796;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#151118;--card:#211b26;--ink:#f1edf4;--mute:#aaa1b2;--line:#3a3142;--brand:#4d2a60;--ok:#52c796;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',system-ui,sans-serif;margin:0 0 8px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--brand);color:#fff;display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px;align-items:center}
+.logo{font-size:24px;margin:0;cursor:pointer}
+header input{flex:1;min-width:180px}
+input,select,textarea,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px}
+button{cursor:pointer;font-weight:600}
+.hot{background:var(--hot);border-color:var(--hot);color:#fff}
+:focus-visible{outline:3px solid #ff8a7a;outline-offset:2px}
+main{max-width:1200px;margin:auto;padding:12px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
+.cats button{white-space:nowrap}
+.on{background:var(--ink);color:var(--card)}
+.banner{background:var(--hot);color:#fff;border-radius:14px;padding:28px 24px;margin-bottom:12px}
+.banner h1{font-size:clamp(26px,5vw,46px);line-height:1.05}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.pic{font-size:72px;text-align:center;border-radius:8px;background:var(--bg);padding:14px}
+.rate{background:var(--ok);color:var(--card);border-radius:4px;padding:1px 6px;font-size:13px}
+s{color:var(--mute)}.off{color:var(--ok);font-weight:600}
+dialog{background:var(--card);color:var(--ink);border:0;border-radius:14px;width:min(520px,94vw);max-height:88vh;padding:18px}
+dialog::backdrop{background:#0008}
+.row{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.row span:nth-child(2){flex:1}
+.full{width:100%;margin-top:8px}
+</style>
 </head>
-
 <body>
-	 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WJW5NVZV"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
-    <header>
-      <div class="logo"><a href="#">CWR Shop</a></div>
-      <div class="menu">
-        <a href="#">
-          <ion-icon name="close" class="close"></ion-icon>
-        </a>
-  
-        <ul>
-          <li><a href="#" class="under">HOME</a></li>
-          <li><a href="#" class="under">SHOP</a></li>
-          <li><a href="#" class="under">OUR PRODUCTS</a></li>
-          <li><a href="#" class="under">CONTACT US</a></li>
-          <li><a href="#" class="under">ABOUT US</a></li>
-        </ul>
-      </div>
-      <div class="search">
-        <input type="text" name="" id="find" placeholder="search here...." onclick="search()">
-        <div id="suggestions" class="suggestions">
-
-        </div>
-      
-      
-          <ion-icon class="s" name="search"></ion-icon>
-        
-      </div>
-      <script src="app.js"></script>
-      <div class="heading">
-        <ul>
-          <li><a href="home.html" class="under">HOME</a></li>
-          <li><a href="shop.html" class="under">SHOP</a></li>
-          <li><a href="our products.html"under">OUR PRODUCTS</a></li>
-          <li><a href="contact us.html" class="under">CONTACT US</a></li>
-          <li><a href="about us.html" class="under">ABOUT US</a></li>
-        </ul>
-      </div>
-      <div class="heading1">
-        <ion-icon name="menu" class="ham"></ion-icon>
-      </div>
-    </header>
-    <section>
-      <div class="section">
-        <div class="section1">
-          <div class="img-sliders">
-            <img src="banner-and-eCommerce.jpg" alt="" class="img">
-          </div>
-  
-        </div>
-        <div id="section2" class="section2">
-          <div class="container">
-            <div class="items">
-              <div class="img img1"><img src="https://images.pexels.com/photos/1464625/pexels-photo-1464625.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt=""></div>
-              <div class="name">SHOES</div>
-              <div class="price">$5</div>
-              <div class="info">Lorem ipsum dolor sit amet consectetur.</div>
-            </div>
-            <div class="items">
-              <div class="img img2"><img src="https://images.pexels.com/photos/3649765/pexels-photo-3649765.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt=""></div>
-              <div class="name">MEN's T-SHIRT</div>
-              <div class="price">$6.34</div>
-              <div class="info">Lorem ipsum dolor sit.</div>
-            </div>
-            <div class="items">
-              <div class="img img3"><img src="Jeans.jpg" alt=""></div>
-              <div class="name">JEANS</div>
-              <div class="price">$9</div>
-              <div class="info">Lorem ipsum dolor sit amet.</div>
-            </div>
-            <div class="items">
-              <div class="img img1"><img src="https://images.pexels.com/photos/8839887/pexels-photo-8839887.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt=""></div>
-              <div class="name">WATCH</div>
-              <div class="price">$9.1</div>
-              <div class="info">Lorem ipsum dolor sit.</div>
-            </div>
-            <div class="items">
-              <div class="img img1"><img src="https://images.pexels.com/photos/6858618/pexels-photo-6858618.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt=""></div>
-              <div class="name">SMART PHONE</div>
-              <div class="price">$20</div>
-              <div class="info">Lorem ipsum dolor sit.</div>
-            </div>
-            <div class="items">
-              <div class="img img1"><img src="https://images.pexels.com/photos/5552789/pexels-photo-5552789.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt=""></div>
-              <div class="name">TELEVISION</div>
-              <div class="price">$18</div>
-              <div class="info">Lorem ipsum dolor sit amet consectetur.</div>
-            </div>
-            <div class="items">
-              <div class="img img1"><img src="https://images.pexels.com/photos/4295985/pexels-photo-4295985.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt=""></div>
-              <div class="name">HOODIES</div>
-              <div class="price">$6.7</div>
-              <div class="info">Lorem ipsum dolor sit.</div>
-            </div>
-            <div class="items">
-              <div class="img img1"><img src="dinnerset.jpg" alt=""></div>
-              <div class="name">DINNER SET</div>
-              <div class="price">$10</div>
-              <div class="info">Lorem ipsum dolor sit amet consectetur adipisicing elit.</div>
-            </div>
-            <div class="items">
-              <div class="img img1"><img src="https://images.pexels.com/photos/6463348/pexels-photo-6463348.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt=""></div>
-              <div class="name">BLANKETS</div>
-              <div class="price">$9.9</div>
-              <div class="info">Lorem ipsum dolor sit amet consectetur adipisicing.</div>
-            </div>
-            <div class="items">
-              <div class="img img1"><img src="https://images.pexels.com/photos/2659939/pexels-photo-2659939.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt=""></div>
-              <div class="name">LAPTOP</div>
-              <div class="price">$99</div>
-              <div class="info">Lorem ipsum dolor sit amet consectetur, adipisicing elit.</div>
-            </div>
-            <div class="items">
-              <div class="img img1"><img src="microwave.jpg" alt=""></div>
-              <div class="name">MICROWAVE</div>
-              <div class="price">$30</div>
-              <div class="info">Lorem ipsum dolor sit amet consectetur, adipisicing elit.</div>
-            </div>
-            <div class="items">
-              <div class="img img1"><img src="coffeemaker.jpg" alt=""></div>
-              <div class="name">COFFEE MAKER</div>
-              <div class="price">$29.7</div>
-              <div class="info">Lorem ipsum dolor sit amet consectetur, adipisicing elit.</div>
-            </div>
-            <div class="items">
-              <div class="img img1"><img src="https://images.pexels.com/photos/6606354/pexels-photo-6606354.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt=""></div>
-              <div class="name">BED</div>
-              <div class="price">$100</div>
-              <div class="info">Lorem ipsum dolor sit amet consectetur, adipisicing elit.</div>
-            </div>
-            <div class="items">
-              <div class="img img1"><img src="ac.jpg" alt=""></div>
-              <div class="name">AIR CONDITIONER</div>
-              <div class="price">$78</div>
-              <div class="info">Lorem ipsum dolor sit amet consectetur, adipisicing elit.</div>
-            </div>
-            <div class="items">
-              <div class="img img1"><img src="https://images.pexels.com/photos/5834/nature-grass-leaf-green.jpg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt=""></div>
-              <div class="name">BOOK</div>
-              <div class="price">$9</div>
-              <div class="info">Lorem ipsum dolor sit amet consectetur, adipisicing elit.</div>
-            </div>
-            <div class="items">
-              <div class="img img1"><img src="https://images.pexels.com/photos/4339598/pexels-photo-4339598.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt=""></div>
-              <div class="name">BAG</div>
-              <div class="price">$36.5</div>
-              <div class="info">Lorem ipsum dolor sit amet consectetur, adipisicing elit.</div>
-            </div>
-            <div class="items">
-              <div class="img img1"><img src="sarees.jpg" alt=""></div>
-              <div class="name">SAREES</div>
-              <div class="price">$25.6</div>
-              <div class="info">Lorem ipsum dolor sit amet consectetur, adipisicing elit.</div>
-            </div>
-            <div class="items">
-              <div class="img img1"><img src="https://images.pexels.com/photos/5816934/pexels-photo-5816934.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt=""></div>
-              <div class="name">WASHING MACHINE</div>
-              <div class="price">$56</div>
-              <div class="info">Lorem ipsum dolor sit amet consectetur, adipisicing elit.</div>
-            </div>
-          </div>
-  
-        </div>
-      </div>
-  
-    </section>
-    <footer>
-      <div id="footer" class="footer0">
-        <h1>CODEWITHRANDOM</h1>
-      </div>
-      <div class="footer1 ">
-        Connect with us at<div class="social-media">
-          <a href="#">
-            <ion-icon name="logo-facebook"></ion-icon>
-          </a>
-          <a href="#">
-            <ion-icon name="logo-linkedin"></ion-icon>
-          </a>
-          <a href="#">
-            <ion-icon name="logo-youtube"></ion-icon>
-          </a>
-          <a href="#">
-            <ion-icon name="logo-instagram"></ion-icon>
-          </a>
-          <a href="#">
-            <ion-icon name="logo-twitter"></ion-icon>
-          </a>
-        </div>
-      </div>
-      <div class="footer2">
-        <div class="product">
-          <div class="heading">Products</div>
-          <div class="div">Sell your Products</div>
-          <div class="div">Advertise</div>
-          <div class="div">Pricing</div>
-          <div class="div">Product Buisness</div>
-  
-        </div>
-        <div class="services">
-          <div class="heading">Services</div>
-          <div class="div">Return</div>
-          <div class="div">Cash Back</div>
-          <div class="div">Affiliate Marketing</div>
-          <div class="div">Others</div>
-        </div>
-        <div class="Company">
-          <div class="heading">Company</div>
-          <div class="div">Complaint</div>
-          <div class="div">Careers</div>
-          <div class="div">Affiliate Marketing</div>
-          <div class="div">Support</div>
-        </div>
-        <div class="Get Help">
-          <div class="heading">Get Help</div>
-          <div class="div">Help Center</div>
-          <div class="div">Privacy Policy</div>
-          <div class="div">Terms</div>
-          <div class="div">Login</div>
-        </div>
-      </div>
-      <div class="footer3">Copyright © <h4>ShoPperZ</h4> 2021-2028</div>
-    </footer>
-    <script src="https://unpkg.com/ionicons@4.5.10-0/dist/ionicons.js"></script>
-    
-  
-  </body>
-  
+<header>
+<h2 class="logo" id="home">Bazaarly</h2>
+<input id="q" type="search" placeholder="Search phones, shoes, books…" aria-label="Search products">
+<button id="login">Sign in</button>
+<button id="wishBtn">♡ Wishlist</button>
+<button id="ordBtn">Orders</button>
+<button id="cartBtn" class="hot">Cart</button>
+</header>
+<main>
+<nav class="cats" id="cats"></nav>
+<section class="banner"><h1>The big year-end sale</h1>Up to 60% off. Free delivery over ₹999. Demo store, no real purchases.</section>
+<div class="bar">
+<select id="sort" aria-label="Sort"><option value="">Most popular</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="r">Top rated</option></select>
+<select id="max" aria-label="Price limit"><option value="1e9">Any price</option><option value="1000">Under ₹1,000</option><option value="5000">Under ₹5,000</option><option value="20000">Under ₹20,000</option></select>
+<select id="min" aria-label="Rating"><option value="0">Any rating</option><option value="4">4★ and up</option><option value="4.5">4.5★ and up</option></select>
+</div>
+<div class="grid" id="grid"></div>
+</main>
+<dialog id="dlg"><div id="body"></div><button class="full" onclick="dlg.close()">Close</button></dialog>
+<script>
+const P=`Mobiles|📱|Nimbus X5 5G phone|15999|21999|4.3
+Mobiles|📱|Orbit Lite phone|8499|10999|4.0
+Electronics|💻|Kestrel 14 laptop|42990|55990|4.5
+Electronics|🎧|Hush wireless headphones|2499|4999|4.4
+Electronics|⌚|Tempo smartwatch|1999|4999|4.1
+Electronics|📷|Lumo compact camera|18500|23000|4.6
+Fashion|👟|Stride running shoes|1799|2999|4.2
+Fashion|👕|Cotton crew T-shirt|399|799|3.9
+Fashion|🎒|Trail 30L backpack|1299|2499|4.5
+Home|🛋️|Two-seat sofa|12999|19999|4.2
+Home|🍳|Non-stick cookware set|1499|2799|4.3
+Home|💡|Arc desk lamp|899|1499|4.6
+Books|📚|Mystery novel box set|749|1199|4.7
+Toys|🧩|1000-piece puzzle|499|899|4.4
+Sports|🏏|Willow cricket bat|2199|3200|4.5
+Sports|🧘|Grip yoga mat|699|1299|4.1`.split('\n').map((l,i)=>{const[c,e,n,p,m,r]=l.split('|');return{i,c,e,n,p:+p,m:+m,r:+r}});
+const $=id=>document.getElementById(id),R=n=>'₹'+n.toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let S={cart:{},wish:[],orders:[],user:''},cat='All';
+try{Object.assign(S,JSON.parse(localStorage.getItem('bz')||'{}'))}catch(e){}
+function save(){try{localStorage.setItem('bz',JSON.stringify(S))}catch(e){}head()}
+function head(){const n=Object.values(S.cart).reduce((a,b)=>a+b,0);$('cartBtn').textContent=`Cart (${n})`;$('login').textContent=S.user?'Hi, '+S.user:'Sign in'}
+const price=p=>`<div><b>${R(p.p)}</b> <s>${R(p.m)}</s> <span class="off">${Math.round(100-p.p/p.m*100)}% off</span></div>`;
+function draw(){
+$('cats').innerHTML=['All',...new Set(P.map(p=>p.c))].map(c=>`<button class="${c==cat?'on':''}" data-cat="${c}">${c}</button>`).join('');
+const q=$('q').value.toLowerCase(),s=$('sort').value;
+let l=P.filter(p=>(cat=='All'||p.c==cat)&&(p.n+p.c).toLowerCase().includes(q)&&p.p<=+$('max').value&&p.r>=+$('min').value);
+if(s)l.sort((a,b)=>s=='lo'?a.p-b.p:s=='hi'?b.p-a.p:b.r-a.r);
+$('grid').innerHTML=l.map(p=>`<article class="item" tabindex="0" data-view="${p.i}"><div class="pic">${p.e}</div><b>${p.n}</b><div><span class="rate">${p.r} ★</span></div>${price(p)}<button data-add="${p.i}">Add to cart</button></article>`).join('')||'<p>No products match. Try a different search or clear the filters.</p>';
+}
+function open(h){$('body').innerHTML=h;if(!dlg.open)dlg.showModal()}
+function view(i){const p=P[i];open(`<div class="pic">${p.e}</div><h2>${p.n}</h2><span class="rate">${p.r} ★</span>${price(p)}<p>7-day returns · Delivery in 2–4 days · 1-year warranty on electronics (sample details).</p><button class="hot full" data-buy="${i}">Buy now</button><button class="full" data-add="${i}">Add to cart</button><button class="full" data-wish="${i}">${S.wish.includes(i)?'♥ Remove from wishlist':'♡ Save to wishlist'}</button>`)}
+const total=()=>Object.entries(S.cart).reduce((a,[i,q])=>a+P[i].p*q,0);
+function cart(){const t=total(),d=t&&t<999?49:0;open('<h2>Your cart</h2>'+(t?Object.entries(S.cart).map(([i,q])=>`<div class="row"><span>${P[i].e}</span><span>${P[i].n}<br>${R(P[i].p*q)}</span><button data-q="${i}" data-d="-1" aria-label="Less">−</button>${q}<button data-q="${i}" data-d="1" aria-label="More">+</button></div>`).join('')+`<p>Delivery: ${d?R(d):'Free'}<br><b>Total: ${R(t+d)}</b></p><button class="hot full" id="checkout">Checkout</button>`:'<p>Your cart is empty. Add something from the store.</p>'))}
+function wish(){open('<h2>Wishlist</h2>'+(S.wish.map(i=>`<div class="row"><span>${P[i].e}</span><span>${P[i].n}</span><button data-view="${i}">View</button></div>`).join('')||'<p>Tap a product to save it here.</p>'))}
+function checkout(){open(`<h2>Checkout</h2><p>This is a demo, so use made-up details.</p><input class="full" id="nm" placeholder="Name"><textarea class="full" id="ad" placeholder="Delivery address"></textarea><select class="full" id="pay"><option>Cash on delivery</option><option>UPI (simulated)</option><option>Card (simulated)</option></select><p id="err" role="alert"></p><button class="hot full" id="place">Place order</button>`)}
+document.addEventListener('click',e=>{
+const t=e.target.closest('button,[data-view],#home');if(!t)return;const d=t.dataset;
+if(d.cat){cat=d.cat;draw()}
+else if(d.add||d.buy){const i=d.add||d.buy;S.cart[i]=(S.cart[i]||0)+1;save();if(d.buy)cart();else t.textContent='Added ✓'}
+else if(d.wish){const i=+d.wish;S.wish=S.wish.includes(i)?S.wish.filter(x=>x!=i):[...S.wish,i];save();view(i)}
+else if(d.q){S.cart[d.q]+=+d.d;if(S.cart[d.q]<1)delete S.cart[d.q];save();cart()}
+else if(d.view)view(+d.view);
+else if(t.id=='home'){cat='All';$('q').value='';draw();scrollTo(0,0)}
+else if(t.id=='cartBtn')cart();
+else if(t.id=='wishBtn')wish();
+else if(t.id=='checkout')checkout();
+else if(t.id=='ordBtn')open('<h2>Your orders</h2>'+(S.orders.map(o=>`<div class="row"><span>📦</span><span>${esc(o.items)}<br>${R(o.t)} · ${esc(o.pay)} · Confirmed</span></div>`).join('')||'<p>No orders yet.</p>'));
+else if(t.id=='login')open(`<h2>Sign in</h2><p>Demo sign-in. No password needed.</p><input class="full" id="un" placeholder="Your first name" value="${esc(S.user)}"><button class="hot full" id="go">Sign in</button>`);
+else if(t.id=='go'){S.user=$('un').value.trim();save();dlg.close()}
+else if(t.id=='place'){
+if(!$('nm').value.trim()||!$('ad').value.trim()){$('err').textContent='Enter a name and address to place the order.';return}
+const n=total();S.orders.unshift({items:Object.entries(S.cart).map(([i,q])=>q+' × '+P[i].n).join(', '),t:n+(n<999?49:0),pay:$('pay').value});S.cart={};save();open('<h2>Order placed 🎉</h2><p>Find it under Orders. Nothing was charged or shipped.</p>')}
+});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.dataset.view)view(+e.target.dataset.view)});
+['q','sort','max','min'].forEach(id=>$(id).addEventListener('input',draw));
+const dlg=$('dlg');head();draw();
+</script>
 </body>
 </html>
