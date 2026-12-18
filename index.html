@@ -113,7 +113,25 @@ else if(t.id=='login')open(`<h2>Sign in</h2><p>Demo sign-in. No password needed.
 else if(t.id=='go'){S.user=$('un').value.trim();save();dlg.close()}
 else if(t.id=='place'){
 if(!$('nm').value.trim()||!$('ad').value.trim()){$('err').textContent='Enter a name and address to place the order.';return}
-const n=total();S.orders.unshift({items:Object.entries(S.cart).map(([i,q])=>q+' × '+P[i].n).join(', '),t:n+(n<999?49:0),pay:$('pay').value});S.cart={};save();open('<h2>Order placed 🎉</h2><p>Find it under Orders. Nothing was charged or shipped.</p>')}
+const n=total();
+  const ship=n<999?49:0;
+  const order={                                
+  transaction_id:'BZ'+Date.now(),
+  value:n,
+  shipping:ship,
+  currency:'INR',
+  payment_type:$('pay').value,
+  items:Object.entries(S.cart).map(([i,q])=>({
+    item_id:'SKU'+i,
+    item_name:P[i].n,
+    item_category:P[i].c,
+    price:P[i].p,
+    quantity:q
+  }))
+};
+  S.orders.unshift({items:Object.entries(S.cart).map(([i,q])=>q+' × '+P[i].n).join(', '),t:n+(n<999?49:0),pay:$('pay').value});S.cart={};save();open('<h2>Order placed 🎉</h2><p>Find it under Orders. Nothing was charged or shipped.</p>')
+document.body.dispatchEvent(new CustomEvent('orderComplete',{bubbles:true,detail:order}));
+}
 });
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.dataset.view)view(+e.target.dataset.view)});
 ['q','sort','max','min'].forEach(id=>$(id).addEventListener('input',draw));
